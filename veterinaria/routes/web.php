@@ -11,4 +11,9 @@ Route::middleware("guest")->group(function () {
 Route::middleware("auth")->group(function () {
     Route::get('/home', [AuthController::class, 'home'])->name('home');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/usuarios', [AuthController::class, 'usuarios'])->name('usuarios');
+    Route::get('/usuarios/{id}/edit', [AuthController::class, 'edit'])->name('usuarios.edit');
+    Route::post('/usuarios/{id}/update', [AuthController::class, 'update'])->name('usuarios.update');
+    Route::post('/usuarios/{id}/toggle', [AuthController::class, 'toggle'])->name('usuarios.toggle');
 });

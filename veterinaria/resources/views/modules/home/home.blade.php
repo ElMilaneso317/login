@@ -1,25 +1,22 @@
 @extends('layouts.main')
 
-@section('titulo_pagina', 'Home')
+@section('titulo_pagina', 'home de usuario')
 
 @section('contenido')
-<div class="container">
-    <div class="row">
-        <div class="col">
 
-            <div class="card shadow-sm mt-4">
-                <div class="card-body">
-                    <h2>Bienvenido, {{ Auth::user()->name }}</h2>
+<style>
+body {
+    background: url('/img/cateyes.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+</style>
 
-                    <p class="mt-3">
-                        Has iniciado sesión correctamente.
-                    </p>
-
-                    <a href="{{ route('logout') }}" class="btn btn-danger mt-3">Cerrar sesión</a>
-                </div>
-            </div>
-
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-body">
+            <h2>Bienvenido</h2>
         </div>
     </div>
 </div>
+
 @endsection

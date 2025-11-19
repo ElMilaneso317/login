@@ -5,27 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('titulo_pagina')</title>
 
-    {{-- Bootstrap 5 --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    {{-- Tus estilos --}}
-    <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
-<body class="bg-light">
+<body>
 
-    {{-- NAVBAR --}}
-    <nav class="navbar navbar-dark bg-dark px-3">
-        <a class="navbar-brand" href="#">Mi App</a>
+    <!-- NAVBAR NUEVA -->
+    <nav class="navbar navbar-dark" style="background: rgba(0,0,0,0.85); padding: 10px 20px;">
 
-        @auth
-            <a href="{{ route('logout') }}" class="btn btn-danger btn-sm">Salir</a>
-        @endauth
+        <span class="navbar-brand mb-0 h1 fw-bold">
+            Mi App
+        </span>
+
+        <div class="d-flex align-items-center">
+
+            @auth
+                <a href="{{ route('usuarios') }}" 
+                class="text-white me-4 fw-semibold" 
+                style="text-decoration: none;">
+                    usuarios
+                </a>
+
+                <a href="{{ route('logout') }}" 
+                class="btn btn-danger btn-sm px-3">
+                    Salir
+                </a>
+            @endauth
+
+        </div>
+
     </nav>
+    <!-- FIN NAVBAR -->
 
-    <main class="py-4">
+
+    <div>
         @yield('contenido')
-    </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
